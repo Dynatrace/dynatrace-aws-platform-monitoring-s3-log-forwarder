@@ -3,6 +3,15 @@
   "extends": [
     "config:recommended"
   ],
+  "packageRules": [
+    {
+      "description": "One PR per repository for all non-major updates",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Non-major dependencies",
+      "commitMessageTopic": "{{{groupName}}}"
+    }
+  ],
   "commitMessageExtra": "{{#if currentVersion}}from {{currentVersion}} {{/if}}to {{#if isSingleVersion}}{{{newVersion}}}{{else}}{{{newValue}}}{{/if}}",
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
